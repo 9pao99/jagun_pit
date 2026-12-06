@@ -21,9 +21,11 @@ label{font-size:13px;color:var(--mu)}a{color:var(--ac)}
 <header><h1 id="t">🐓 ทะเบียนไก่ชน</h1><a href="#" id="out" style="display:none">ออก</a></header>
 <main id="app"></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/config.js"></script>
+<script src="config.js"></script>
 <script>
-const sb=supabase.createClient(CFG.url,CFG.key),app=document.getElementById('app');
+const app=document.getElementById('app');
+if(!window.CFG||!CFG.url||!CFG.key||CFG.url.includes('YOUR-PROJECT')){app.innerHTML='<div class="card"><b>ยังไม่ได้ตั้งค่า Supabase</b><p>Railway: ใส่ Variables SUPABASE_URL และ SUPABASE_ANON_KEY แล้ว Redeploy<br>XAMPP: แก้ไฟล์ config.js ให้ใส่ url และ key</p></div>';throw new Error('missing config')}
+const sb=supabase.createClient(CFG.url,CFG.key);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pub=p=>sb.storage.from('chicken-photos').getPublicUrl(p).data.publicUrl;
 let list=[];const get=id=>list.find(c=>c.id===id);
