@@ -1,0 +1,86 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>ทะเบียนไก่ชน</title>
+<style>
+:root{--bg:#f4f4f6;--card:#fff;--tx:#1a1a1a;--mu:#777;--ac:#b91c1c;--bd:#e5e5ea}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1e;--tx:#f2f2f2;--mu:#999;--ac:#f87171;--bd:#333}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--bd);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+header h1{font-size:18px;margin:0}main{padding:12px;max-width:640px;margin:auto}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{padding:0;overflow:hidden;color:inherit;text-decoration:none;display:block}
+.item img,.ph{width:100%;aspect-ratio:1;object-fit:cover;background:var(--bd);display:block}
+.item div{padding:8px 10px}small,.mu{color:var(--mu)}
+input,select,textarea,button{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin:4px 0 10px}
+button{background:var(--ac);color:#fff;border:0;font-weight:600}button.s{background:var(--bd);color:var(--tx)}
+label{font-size:13px;color:var(--mu)}a{color:var(--ac)}
+.pics{display:flex;gap:8px;overflow-x:auto}.pics img{height:240px;border-radius:10px}
+.th{position:relative;flex:none}.th img{height:90px}.th b{position:absolute;top:2px;right:6px;background:#000a;color:#fff;border-radius:50%;width:22px;text-align:center}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd)}
+</style></head><body>
+<header><h1 id="t">🐓 ทะเบียนไก่ชน</h1><a href="#" id="out" style="display:none">ออก</a></header>
+<main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/config.js"></script>
+<script>
+const sb=supabase.createClient(CFG.url,CFG.key),app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pub=p=>sb.storage.from('chicken-photos').getPublicUrl(p).data.publicUrl;
+let list=[];const get=id=>list.find(c=>c.id===id);
+const age=d=>{if(!d)return '-';const m=Math.floor((Date.now()-new Date(d))/2629800000);return m+' เดือน'};
+const parent=(id,n)=>{const c=get(id);return c?`<a href="#/c/${c.id}">${esc(c.code||'')} ${esc(c.name)}</a>`:esc(n||'-')};
+function shrink(f){return new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(r,'image/jpeg',.8)};i.src=URL.createObjectURL(f)})}
+async function load(){const{data,error}=await sb.from('chickens').select('*').order('created_at',{ascending:false});if(error)alert(error.message);list=data||[]}
+
+function login(){app.innerHTML=`<div class="card"><label>อีเมล</label><input id="e" type="email"><label>รหัสผ่าน</label><input id="p" type="password"><button id="go">เข้าสู่ระบบ</button></div>`;
+ go.onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:e.value,password:p.value});error?alert(error.message):route()}}
+
+function home(){const q=(window.q||'').toLowerCase();
+ const rows=list.filter(c=>(c.name+(c.code||'')).toLowerCase().includes(q));
+ app.innerHTML=`<input id="s" placeholder="ค้นหาชื่อ/รหัส" value="${esc(window.q||'')}"><a href="#/new"><button>+ เพิ่มไก่</button></a>
+ <div class="grid">${rows.map(c=>`<a class="card item" href="#/c/${c.id}">${c.photos[0]?`<img src="${pub(c.photos[0])}">`:'<div class="ph"></div>'}<div><b>${esc(c.code||'')} ${esc(c.name)}</b><br><small>${esc(c.breed||'')} · ${c.sex}</small></div></a>`).join('')}</div>`;
+ s.oninput=e=>{window.q=e.target.value;home();s.focus();s.setSelectionRange(99,99)}}
+
+function detail(id){const c=get(id);if(!c)return location.hash='';
+ const kids=list.filter(k=>k.sire_id===id||k.dam_id===id);
+ app.innerHTML=`<a href="#">← กลับ</a><div class="card"><div class="pics">${c.photos.map(p=>`<img src="${pub(p)}">`).join('')}</div>
+ <h2>${esc(c.code||'')} ${esc(c.name)}</h2>
+ <div class="row"><span class="mu">เพศ</span>${c.sex}</div><div class="row"><span class="mu">สายพันธุ์</span>${esc(c.breed||'-')}</div>
+ <div class="row"><span class="mu">อายุ</span>${age(c.birth_date)}</div><div class="row"><span class="mu">น้ำหนัก</span>${c.weight_kg??'-'} กก.</div>
+ <div class="row"><span class="mu">เจ้าของ</span>${esc(c.owner||'-')}</div>
+ <div class="row"><span class="mu">พ่อพันธุ์</span><span>${parent(c.sire_id,c.sire_name)}</span></div>
+ <div class="row"><span class="mu">แม่พันธุ์</span><span>${parent(c.dam_id,c.dam_name)}</span></div>
+ <p>${esc(c.notes||'')}</p></div>
+ <div class="card"><b>ลูกในระบบ (${kids.length})</b>${kids.map(k=>`<div class="row"><a href="#/c/${k.id}">${esc(k.code||'')} ${esc(k.name)}</a><small>${k.sex}</small></div>`).join('')}</div>
+ <a href="#/edit/${id}"><button class="s">แก้ไข</button></a><button id="del">ลบ</button>`;
+ del.onclick=async()=>{if(!confirm('ลบตัวนี้?'))return;if(c.photos.length)await sb.storage.from('chicken-photos').remove(c.photos);await sb.from('chickens').delete().eq('id',id);await load();location.hash=''}}
+
+function form(id){const c=get(id)||{sex:'ผู้',photos:[]};let keep=[...c.photos];
+ const opt=(sex,sel)=>`<option value="">— ไม่ระบุ/พิมพ์เอง —</option>`+list.filter(x=>x.sex===sex&&x.id!==id).map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x.code||'')} ${esc(x.name)}</option>`).join('');
+ app.innerHTML=`<a href="#">← ยกเลิก</a><div class="card">
+ <label>รูปถ่าย (ถ่ายใหม่หรือเลือกจากเครื่อง)</label><input id="f" type="file" accept="image/*" multiple><div class="pics" id="old"></div>
+ <label>รหัส/เบอร์</label><input id="code" value="${esc(c.code)}"><label>ชื่อ</label><input id="name" value="${esc(c.name)}">
+ <label>เพศ</label><select id="sex"><option ${c.sex==='ผู้'?'selected':''}>ผู้</option><option ${c.sex==='เมีย'?'selected':''}>เมีย</option></select>
+ <label>สายพันธุ์</label><input id="breed" value="${esc(c.breed)}"><label>วันเกิด</label><input id="bd" type="date" value="${c.birth_date||''}">
+ <label>น้ำหนัก (กก.)</label><input id="w" type="number" step="0.01" value="${c.weight_kg??''}"><label>เจ้าของ</label><input id="owner" value="${esc(c.owner)}">
+ <label>พ่อพันธุ์ (เลือกจากในระบบ)</label><select id="sid">${opt('ผู้',c.sire_id)}</select><input id="sn" placeholder="หรือพิมพ์ชื่อพ่อ" value="${esc(c.sire_name)}">
+ <label>แม่พันธุ์ (เลือกจากในระบบ)</label><select id="did">${opt('เมีย',c.dam_id)}</select><input id="dn" placeholder="หรือพิมพ์ชื่อแม่" value="${esc(c.dam_name)}">
+ <label>บันทึกเพิ่มเติม</label><textarea id="notes" rows="3">${esc(c.notes)}</textarea><button id="save">บันทึก</button></div>`;
+ const draw=()=>old.innerHTML=keep.map((p,i)=>`<div class="th"><img src="${pub(p)}"><b data-i="${i}">×</b></div>`).join('');draw();
+ old.onclick=e=>{if(e.target.dataset.i){keep.splice(+e.target.dataset.i,1);draw()}};
+ save.onclick=async()=>{if(!name.value.trim())return alert('กรอกชื่อ');save.disabled=true;save.textContent='กำลังบันทึก...';
+  const rid=id||crypto.randomUUID(),up=[];
+  for(const[i,file]of[...f.files].entries()){const path=`${rid}/${Date.now()}_${i}.jpg`;const{error}=await sb.storage.from('chicken-photos').upload(path,await shrink(file),{contentType:'image/jpeg'});if(error){alert(error.message);save.disabled=false;return}up.push(path)}
+  const gone=c.photos.filter(p=>!keep.includes(p));if(gone.length)await sb.storage.from('chicken-photos').remove(gone);
+  const row={id:rid,code:code.value||null,name:name.value.trim(),sex:sex.value,breed:breed.value||null,birth_date:bd.value||null,weight_kg:w.value||null,owner:owner.value||null,
+   sire_id:sid.value||null,sire_name:sn.value||null,dam_id:did.value||null,dam_name:dn.value||null,notes:notes.value||null,photos:[...keep,...up]};
+  const{error}=await sb.from('chickens').upsert(row);if(error){alert(error.message);save.disabled=false;return}
+  await load();location.hash='#/c/'+rid}}
+
+async function route(){const{data:{session}}=await sb.auth.getSession();out.style.display=session?'':'none';
+ if(!session)return login();if(!list.length)await load();
+ const h=location.hash,m=h.match(/^#\/(c|edit)\/(.+)$/);
+ if(h==='#/new')form();else if(m&&m[1]==='c')detail(m[2]);else if(m)form(m[2]);else home()}
+out.onclick=async e=>{e.preventDefault();await sb.auth.signOut();list=[];route()};
+addEventListener('hashchange',route);route();
+</script></body></html>
