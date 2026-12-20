@@ -58,34 +58,30 @@ button:hover,.btn:hover{box-shadow:0 0 0 3px #f2641955}button:active,.btn:active
 .lb{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;z-index:50;opacity:0;transition:opacity .25s;cursor:zoom-out}.lb.on{opacity:1}
 .lb img{max-width:94%;max-height:90%;border-radius:12px;transform:scale(.92);transition:transform .25s}.lb.on img{transform:scale(1)}
 @media(hover:none){.item:hover,.pc:hover{transform:none;box-shadow:none}.item:hover img{transform:none}button:hover,.btn:hover{box-shadow:none}}
-/* poster (A4 794x1120 px) */
+/* poster: ใช้ภาพต้นแบบ poster-bg.jpg (832x1176) ย่อลงเป็น A4 */
 .cert{display:none}
-.poster{position:relative;width:794px;height:1120px;overflow:hidden;color:#f5d98a;font-family:'Noto Sans Thai',sans-serif;background:radial-gradient(ellipse 62% 46% at 50% 45%,#8c1b15 0,#3d0b0d 58%,#130405 100%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.poster *{position:absolute;box-sizing:border-box;margin:0}
-.poster img{position:static}
-.pz-side{top:300px;width:36px;height:520px;background:linear-gradient(#8a1212,#3a0707);border:3px solid #d9a63a}.pz-side.l{left:-3px;border-left:0;border-radius:0 18px 18px 0}.pz-side.r{right:-3px;border-right:0;border-radius:18px 0 0 18px}
+.certbox{width:794px;height:1122px;overflow:hidden;background:#130405}
+.poster{position:relative;width:832px;height:1176px;transform:scale(.9543);transform-origin:0 0;overflow:hidden;font-family:'Noto Sans Thai',sans-serif;color:#f5d98a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.poster>*{position:absolute}
+.pz-bg{left:0;top:0;width:832px;height:1176px}
 .gold{background:linear-gradient(180deg,#fff2b8,#f0b93a 55%,#9a6414);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pz-title{left:0;right:0;top:26px;text-align:center;font-weight:800;line-height:1.25;filter:drop-shadow(0 3px 2px #000a);white-space:nowrap}
-.pz-tag{left:0;right:0;top:112px;text-align:center;font-size:26px;font-weight:600;color:#f1c75a}
-.pz-ring{left:50%;top:210px;width:380px;height:380px;margin-left:-190px;border-radius:50%;border:7px solid #e0ac3a;box-shadow:0 0 0 7px #5a2a08,0 0 0 10px #e0ac3a99,0 0 70px #f2a933aa;overflow:hidden;background:#240808;z-index:2}
+.pz-ring{left:181px;top:300px;width:470px;height:470px;border-radius:50%;border:8px solid #e8b94a;box-shadow:0 0 0 6px #4a1c06,0 0 0 9px #e8b94acc,0 0 80px 10px #f2a933aa,inset 0 0 30px #000a;overflow:hidden;background:#1a0606}
 .pz-ring img{width:100%;height:100%;object-fit:cover;display:block}
-.pz-stage{left:50%;top:560px;width:560px;height:150px;margin-left:-280px;border-radius:50%;border:4px solid #e0ac3a;background:radial-gradient(#4a2008,#150606);box-shadow:0 0 50px #f2a93377,inset 0 0 30px #000}
-.pz-name{left:0;right:0;top:722px;text-align:center;font-size:38px;font-weight:800;z-index:3;filter:drop-shadow(0 2px 2px #000)}
-.pz-meta{left:0;right:0;top:776px;text-align:center;font-size:18px;color:#f5d98a}
-.pz-vip{left:22px;top:560px;width:180px;height:180px;border-radius:50%;border:5px solid #e0ac3a;background:radial-gradient(#3a0b0b,#150404);text-align:center;box-shadow:0 0 30px #f2a93366}
-.pz-vip b{left:0;right:0;top:36px;font-size:62px;font-weight:800;line-height:1}.pz-vip span{left:0;right:0;top:108px;font-size:24px;color:#f1c75a;font-style:italic}.pz-vip em{left:0;right:0;top:6px;font-size:26px;font-style:normal;color:#f1c75a;letter-spacing:6px}
-.pz-cert{left:16px;top:782px;width:240px;background:#fbf4e2;border:3px solid #c8962e;color:#3a2410;padding:8px 10px;font-size:12px;line-height:1.55;z-index:2}
-.poster .pz-cert *{position:static}.pz-cert .ct{font-weight:800;color:#8a1212;font-size:14px;text-align:center;margin-bottom:4px}
-.pz-cert .r{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted #c8962e}.pz-cert .r span:last-child{font-weight:600;text-align:right}
-.pz-head{right:28px;top:808px;font-size:34px;font-weight:800;text-align:right;white-space:nowrap}
-.pz-sub{right:30px;top:850px;font-size:20px;color:#fff;white-space:nowrap}
-.pz-p{bottom:30px;width:176px;height:200px;border:3px solid #d9a63a;border-radius:6px;background:linear-gradient(#2a0808,#120404);text-align:center;overflow:hidden}.pz-p.a{right:214px}.pz-p.b{right:24px}
-.pz-p>*{position:static;display:block}.pz-pt{background:#d9a63a;color:#3a0b0b;font-weight:800;font-size:15px;padding:2px 0}
-.pz-p img{width:100%;height:124px;object-fit:cover}.pz-pn{color:#fff;font-weight:700;font-size:14px;padding:4px 6px;line-height:1.3}
-.pz-contact{left:0;bottom:18px;width:400px}.pz-contact>*{position:static;display:block}
-.pz-ct{background:linear-gradient(90deg,#a01515,#5a0a0a);border-top:2px solid #d9a63a;border-bottom:2px solid #d9a63a;padding:6px 22px;font-size:24px;font-weight:800;width:300px;margin-bottom:8px;color:#f5d98a}
-.pz-ph{color:#fff;font-size:22px;font-weight:700;padding-left:22px;line-height:1.45}.pz-ph::before{content:'◆ ';color:#e0ac3a;font-size:16px}
-.pz-so{color:#f5d98a;font-size:18px;padding-left:22px}
+.pz-plate{left:261px;top:726px;width:310px;height:72px;background:linear-gradient(#2a0a0af0,#120404f0);border:2px solid #e8b94a;border-radius:12px;text-align:center;box-shadow:0 6px 18px #000a}
+.pz-plate .pn{font-size:32px;font-weight:800;line-height:1.3;padding-top:2px}.pz-plate .pm{font-size:15px;color:#f5d98a}
+.pz-patch{left:480px;top:796px;width:330px;height:100px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse at center,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 60%,transparent 100%)}
+.pz-patch img{position:absolute;left:-480px;top:-690px;width:832px;height:1176px}
+.pz-hd{right:40px;top:798px;font-size:44px;font-weight:800;line-height:1.2;white-space:nowrap;filter:drop-shadow(0 2px 2px #000)}
+.pz-hs{right:57px;top:856px;font-size:27px;font-weight:600;color:#fbe9b0;white-space:nowrap}
+.pz-cert{left:8px;top:812px;width:332px;height:166px;background:linear-gradient(#fcf7e8,#f0e3bf);border:3px solid #b8862a;box-shadow:inset 0 0 0 3px #fcf7e8,inset 0 0 0 4px #d9b04a,0 4px 14px #000a;color:#3a2410;padding:10px 12px;display:flex;gap:10px}
+.pz-cert .cph{width:92px;flex:none;border:2px solid #b8862a;background:#ccc;overflow:hidden}.pz-cert .cph img{width:100%;height:100%;object-fit:cover;display:block}
+.pz-cert .cin{flex:1;min-width:0}.pz-cert .cti{font-size:15px;font-weight:800;color:#8a1212;line-height:1.2;padding-right:38px}.pz-cert .cti small{display:block;font-size:9px;font-style:italic;font-weight:400;color:#7a5a20}
+.pz-cert .r{display:flex;justify-content:space-between;gap:6px;font-size:11px;line-height:1.35;border-bottom:1px dotted #b8862a}.pz-cert .r b{font-weight:600;text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pz-cert .seal{position:absolute;right:8px;top:6px;width:34px;height:34px;border-radius:50%;border:2px solid #b8862a;background:#1a1a1a;color:#e8c25a;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pz-c1,.pz-c2{top:962px;height:180px;background:#140606;overflow:hidden}
+.pz-c1{left:471px;width:162px}.pz-c1 img{width:100%;height:100%;object-fit:cover;display:block}
+.pz-c2{left:656px;width:162px;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px}
+.pp{display:flex;flex-direction:column;min-width:0}.pp i{font-style:normal;font-size:11px;font-weight:800;color:#e8b94a;text-align:center}.pp .pph{flex:1;background:#2a1010;overflow:hidden;margin:2px 0}.pp .pph img{width:100%;height:100%;object-fit:cover;display:block}.pp span{font-size:10.5px;line-height:1.2;color:#fff;text-align:center;height:26px;overflow:hidden}
 .pvwrap{position:fixed;inset:0;background:#0b0f11f2;z-index:60;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:10px}
 .pvbar{display:flex;gap:8px;width:100%;max-width:794px;margin-bottom:10px}.pvbar button{margin:0}
 .pvbox{flex:none}.pvin{transform-origin:0 0;width:794px}
@@ -149,22 +145,18 @@ function pinfo(c,k){const x=get(c[k+'_id']);if(x)return{name:(x.code?x.code+' ':
 const pcard=(l,p)=>`<div class="pc"><small>${l}</small>${p.photo?`<img class="zoomable" src="${pub(p.photo)}">`:''}<div><b>${p.link?`<a href="${p.link}">${esc(p.name)}</a>`:esc(p.name)}</b></div><div class="mu">${esc(p.sub)}</div>${p.note?`<div class="mu">${esc(p.note)}</div>`:''}</div>`;
 const crow=(a,b)=>`<div class="row"><span>${a}</span><span>${esc(b||'-')}</span></div>`;
 
-function poster(c){const ps=pinfo(c,'sire'),pd=pinfo(c,'dam'),fn=farm.farm_name||c.owner||'ชื่อฟาร์ม',phones=(farm.phones||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3);
- const head=(c.sex==='เมีย'?'แม่พันธุ์หลัก':'พ่อพันธุ์หลัก')+(farm.badge?' '+farm.badge:''),fs=fn.length>24?38:fn.length>18?46:fn.length>12?56:66;
- const im=p=>p.photo?`<img src="${pub(p.photo)}">`:'';
- const r=(a,b)=>`<div class="r"><span>${a}</span><span>${esc(b||'-')}</span></div>`;
- return `<div class="poster"><div class="pz-side l"></div><div class="pz-side r"></div>
- <div class="pz-title gold" style="font-size:${fs}px">${esc(fn)}</div><div class="pz-tag">${esc(farm.tagline?'❖ '+farm.tagline+' ❖':'')}</div>
- <div class="pz-stage"></div><div class="pz-ring">${c.photos[0]?`<img src="${pub(c.photos[0])}">`:''}</div>
- <div class="pz-name gold">${esc((c.code?c.code+' ':'')+c.name)}</div><div class="pz-meta">${esc([c.breed,c.sex,age(c.birth_date)!=='-'?age(c.birth_date):'',c.weight_kg?c.weight_kg+' กก.':''].filter(Boolean).join(' · '))}</div>
- <div class="pz-vip"><em class="gold">★ ★ ★</em><b class="gold">VIP</b><span>Super</span></div>
- <div class="pz-cert"><div class="ct">ใบรับรองสายเลือด</div>${r('เบอร์',c.code)}${r('ชื่อ',c.name)}${r('เพศ',c.sex)}${r('วันเกิด',fmt(c.birth_date))}${r('ผู้รับรอง',c.accreditor||fn)}</div>
- <div class="pz-head gold">${esc(head)}</div><div class="pz-sub">${esc(c.breed?'สายเลือด'+c.breed:'')}</div>
- <div class="pz-p a"><div class="pz-pt">พ่อพันธุ์</div>${im(ps)}<div class="pz-pn">${esc(ps.name)}</div></div>
- <div class="pz-p b"><div class="pz-pt">แม่พันธุ์</div>${im(pd)}<div class="pz-pn">${esc(pd.name)}</div></div>
- <div class="pz-contact">${phones.length||farm.social?'<div class="pz-ct">ช่องทางติดต่อ</div>':''}${phones.map(x=>`<div class="pz-ph">${esc(x)}</div>`).join('')}${farm.social?`<div class="pz-so">${esc(farm.social)}</div>`:''}</div></div>`}
+function poster(c){const ps=pinfo(c,'sire'),pd=pinfo(c,'dam'),male=c.sex!=='เมีย',ph=c.photos[0],ph2=c.photos[1]||c.photos[0];
+ const im=p=>p?`<img src="${pub(p)}">`:'',r=(a,b)=>`<div class="r"><span>${a}</span><b>${esc(b||'-')}</b></div>`;
+ const par=(l,p)=>`<div class="pp"><i>${l}</i><div class="pph">${im(p.photo)}</div><span>${esc(p.name)}</span></div>`;
+ const meta=[c.breed,c.sex,age(c.birth_date)!=='-'?age(c.birth_date):'',c.weight_kg?c.weight_kg+' กก.':''].filter(Boolean).join(' · ');
+ return `<div class="certbox"><div class="poster"><img class="pz-bg" src="poster-bg.jpg">
+ ${male?'<div class="pz-patch"><img src="poster-bg.jpg"></div><div class="pz-hd gold">พ่อพันธุ์หลัก VVIP</div><div class="pz-hs">สายเลือดแชมป์ 100%</div>':''}
+ <div class="pz-ring">${im(ph)}</div>
+ <div class="pz-plate"><div class="pn gold">${esc((c.code?c.code+' ':'')+c.name)}</div><div class="pm">${esc(meta)}</div></div>
+ <div class="pz-cert"><div class="cph">${im(ph)}</div><div class="cin"><div class="cti">ใบรับรองสายเลือด<small>Blood Certificate</small></div>${r('เบอร์',c.code)}${r('ชื่อ',c.name)}${r('เพศ',c.sex)}${r('วันเกิด',fmt(c.birth_date))}${r('พ่อพันธุ์',ps.name)}${r('แม่พันธุ์',pd.name)}${r('ผู้รับรอง',c.accreditor)}</div><div class="seal">VIP</div></div>
+ <div class="pz-c1">${im(ph2)}</div><div class="pz-c2">${par('พ่อพันธุ์',ps)}${par('แม่พันธุ์',pd)}</div></div></div>`}
 function preview(html){const o=document.createElement('div');o.className='pvwrap';o.innerHTML=`<div class="pvbar"><button class="s" id="pvc" type="button">ปิด</button><button id="pvp" type="button">พิมพ์ / บันทึกเป็น PDF</button></div><div class="pvbox"><div class="pvin">${html}</div></div>`;document.body.appendChild(o);
- const fit=()=>{const sc=Math.min(innerWidth-20,794)/794;o.querySelector('.pvin').style.transform=`scale(${sc})`;const b=o.querySelector('.pvbox');b.style.width=794*sc+'px';b.style.height=1120*sc+'px'};fit();addEventListener('resize',fit);
+ const fit=()=>{const sc=Math.min(innerWidth-20,794)/794;o.querySelector('.pvin').style.transform=`scale(${sc})`;const b=o.querySelector('.pvbox');b.style.width=794*sc+'px';b.style.height=1122*sc+'px'};fit();addEventListener('resize',fit);
  o.querySelector('#pvc').onclick=()=>{removeEventListener('resize',fit);o.remove()};o.querySelector('#pvp').onclick=()=>window.print()}
 async function api(method,path,body){const{data}=await sb.auth.getSession();const r=await fetch(path,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}
  if(!r.ok)throw new Error(j.error||'ฟังก์ชันนี้ใช้ได้เฉพาะบน Railway (เซิร์ฟเวอร์ Node) ไม่ใช่ XAMPP');return j}
@@ -264,7 +256,7 @@ function bform(id){const b=bget(id)||{role:'sire',photos:[]},P=pw(b.photos||[]);
   catch(x){er.textContent=x.message;s.disabled=false;s.textContent='บันทึก'}}}
 
 function farmForm(){if(!isAdm()){location.hash='';return}
- app.innerHTML=`<div class="screen"><a href="#">← กลับ</a><div class="card"><h3 class="h">ตั้งค่าฟาร์ม</h3><p class="mu">ใช้แสดงบนหัวเว็บและโปสเตอร์พิมพ์</p><div class="fgrid">
+ app.innerHTML=`<div class="screen"><a href="#">← กลับ</a><div class="card"><h3 class="h">ตั้งค่าฟาร์ม</h3><p class="mu">ชื่อฟาร์มใช้แสดงบนหัวเว็บ ส่วนโปสเตอร์พิมพ์ใช้ภาพต้นแบบ <b>poster-bg.jpg</b> (ชื่อฟาร์มและเบอร์ติดต่ออยู่ในภาพ)</p><div class="fgrid">
  ${fld('ชื่อฟาร์ม',ip('s_name',farm.farm_name,'placeholder="เช่น ซุ้มมัจจุราชบ้านนาฟาร์ม"'),'key full',1)}${fld('สโลแกน',ip('s_tag',farm.tagline,'placeholder="เช่น แหล่งพัฒนาสายเลือดเงินล้าน"'),'full')}
  ${fld('ป้ายท้ายหัวข้อ <span class="hint">(เช่น VVIP)</span>',ip('s_badge',farm.badge))}${fld('Facebook / LINE',ip('s_social',farm.social,'placeholder="ชื่อเพจ / LINE ID"'))}
  ${fld('เบอร์โทรติดต่อ <span class="hint">(บรรทัดละ 1 เบอร์ สูงสุด 3)</span>',`<textarea id="s_phones" rows="4" placeholder="กัน 099-1068152&#10;แจ็ค 085-4909094">${esc(farm.phones)}</textarea>`,'full')}</div></div>
