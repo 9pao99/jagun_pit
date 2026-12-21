@@ -74,16 +74,29 @@ button:hover,.btn:hover{box-shadow:0 0 0 3px #f2641955}button:active,.btn:active
 .pz-hd{right:40px;top:798px;font-size:44px;font-weight:800;line-height:1.2;white-space:nowrap;filter:drop-shadow(0 2px 2px #000)}
 .pz-hs{right:57px;top:856px;font-size:27px;font-weight:600;color:#fbe9b0;white-space:nowrap}
 .pz-cert{left:8px;top:812px;width:332px;height:166px;background:linear-gradient(#fcf7e8,#f0e3bf);border:3px solid #b8862a;box-shadow:inset 0 0 0 3px #fcf7e8,inset 0 0 0 4px #d9b04a,0 4px 14px #000a;color:#3a2410;padding:10px 12px;display:flex;gap:10px}
-.pz-cert .cph{width:92px;flex:none;border:2px solid #b8862a;background:#ccc;overflow:hidden}.pz-cert .cph img{width:100%;height:100%;object-fit:cover;display:block}
+.pz-cert .cph{width:92px;flex:none;position:relative;border:2px solid #b8862a;background:#ccc;overflow:hidden}.pz-cert .cph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
 .pz-cert .cin{flex:1;min-width:0}.pz-cert .cti{font-size:15px;font-weight:800;color:#8a1212;line-height:1.2;padding-right:38px}.pz-cert .cti small{display:block;font-size:9px;font-style:italic;font-weight:400;color:#7a5a20}
 .pz-cert .r{display:flex;justify-content:space-between;gap:6px;font-size:11px;line-height:1.35;border-bottom:1px dotted #b8862a}.pz-cert .r b{font-weight:600;text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .pz-cert .seal{position:absolute;right:8px;top:6px;width:34px;height:34px;border-radius:50%;border:2px solid #b8862a;background:#1a1a1a;color:#e8c25a;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .pz-c1,.pz-c2{top:962px;height:180px;background:#140606;overflow:hidden}
-.pz-c1{left:471px;width:162px}.pz-c1 img{width:100%;height:100%;object-fit:cover;display:block}
+.pz-c1{left:471px;width:162px}.pz-c1 img{width:100%;height:100%;object-fit:cover;display:block}.pz-c2{grid-template-rows:minmax(0,1fr)}
 .pz-c2{left:656px;width:162px;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px}
-.pp{display:flex;flex-direction:column;min-width:0}.pp i{font-style:normal;font-size:11px;font-weight:800;color:#e8b94a;text-align:center}.pp .pph{flex:1;background:#2a1010;overflow:hidden;margin:2px 0}.pp .pph img{width:100%;height:100%;object-fit:cover;display:block}.pp span{font-size:10.5px;line-height:1.2;color:#fff;text-align:center;height:26px;overflow:hidden}
+.pp{display:flex;flex-direction:column;min-width:0;min-height:0}.pp i{font-style:normal;font-size:11px;font-weight:800;color:#e8b94a;text-align:center}.pp .pph{flex:1;min-height:0;position:relative;background:#2a1010;overflow:hidden;margin:2px 0}.pp .pph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}.pp span{font-size:10.5px;line-height:1.2;color:#fff;text-align:center;height:26px;overflow:hidden}
+/* poster แบบที่ 2: ไม่มีพื้นหลังภาพ ไก่ใหญ่กลางหน้า */
+.p2{background:radial-gradient(ellipse 85% 60% at 50% 42%,#5a1210 0,#2a0909 55%,#0e0404 100%)}
+.p2-top{left:0;top:0;width:832px;height:232px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 80% 85% at 50% 45%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 80% 85% at 50% 45%,#000 72%,transparent 100%)}
+.p2-top img{display:block;width:832px}
+.p2-ct{left:0;top:975px;width:470px;height:201px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 130% 130% at 0 100%,#000 80%,transparent 100%);mask-image:radial-gradient(ellipse 130% 130% at 0 100%,#000 80%,transparent 100%)}
+.p2-ct img{display:block;width:832px;margin-top:-975px}
+.p2-bolt{left:725px;top:130px;width:107px;height:110px;background:radial-gradient(ellipse at 100% 60%,#0e0505 55%,transparent 100%)}
+.p2-frame{left:36px;top:238px;width:760px;height:660px;border-radius:26px;border:8px solid #e8b94a;box-shadow:0 0 0 5px #4a1c06,0 0 0 8px #e8b94acc,0 0 60px 6px #f2a93388;overflow:hidden;background:#1a0606}
+.p2-frame img{position:absolute;left:0;top:0;width:100%;height:100%}.p2-frame .bgb{object-fit:cover;filter:blur(22px) brightness(.55);transform:scale(1.15)}.p2-frame .fg{object-fit:contain}
+.p2-plate{left:206px;top:846px;width:420px;height:78px}.p2-plate .pn{font-size:38px}
+.p2-cert{left:468px;top:930px;width:356px;height:112px;padding:8px 12px;display:block}.p2-cert .g2{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.p2-par{left:468px;top:1050px;width:356px;height:118px;grid-template-rows:minmax(0,1fr);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p2-par .pp{border:3px solid #d9a63a;border-radius:6px;background:#140606;padding:3px}
 .pvwrap{position:fixed;inset:0;background:#0b0f11f2;z-index:60;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:10px}
-.pvbar{display:flex;gap:8px;width:100%;max-width:794px;margin-bottom:10px}.pvbar button{margin:0}
+.pvbar{display:flex;gap:8px;width:100%;max-width:794px;margin-bottom:10px}.pvbar button{margin:0;flex:1;padding:8px 4px;font-size:14px}.pvbar button.s{color:#e6e8ea;border-color:#6a7880}.pvbar button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
 .pvbox{flex:none}.pvin{transform-origin:0 0;width:794px}
 @media print{
  @page{size:A4;margin:0}
@@ -109,6 +122,7 @@ if(!window.CFG||!CFG.url||!CFG.key||CFG.url.includes('YOUR-PROJECT')){app.innerH
 const sb=supabase.createClient(CFG.url,CFG.key);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pub=p=>sb.storage.from('chicken-photos').getPublicUrl(p).data.publicUrl;
+let pstyle=1;try{pstyle=+localStorage.getItem('pstyle')||1}catch(e){}
 let list=[],brd=[],vac=[],farm={},session=null,role=null,loaded=false,next='',q='',tab='all';
 const get=id=>list.find(c=>c.id===id),bget=id=>brd.find(b=>b.id===id),isAdm=()=>role==='admin';
 const dt=d=>new Date(d+'T00:00:00'),fmt=d=>d?dt(d).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'-';
@@ -145,7 +159,8 @@ function pinfo(c,k){const x=get(c[k+'_id']);if(x)return{name:(x.code?x.code+' ':
 const pcard=(l,p)=>`<div class="pc"><small>${l}</small>${p.photo?`<img class="zoomable" src="${pub(p.photo)}">`:''}<div><b>${p.link?`<a href="${p.link}">${esc(p.name)}</a>`:esc(p.name)}</b></div><div class="mu">${esc(p.sub)}</div>${p.note?`<div class="mu">${esc(p.note)}</div>`:''}</div>`;
 const crow=(a,b)=>`<div class="row"><span>${a}</span><span>${esc(b||'-')}</span></div>`;
 
-function poster(c){const ps=pinfo(c,'sire'),pd=pinfo(c,'dam'),male=c.sex!=='เมีย',ph=c.photos[0],ph2=c.photos[1]||c.photos[0];
+function poster(c){return pstyle===2?poster2(c):poster1(c)}
+function poster1(c){const ps=pinfo(c,'sire'),pd=pinfo(c,'dam'),male=c.sex!=='เมีย',ph=c.photos[0],ph2=c.photos[1]||c.photos[0];
  const im=p=>p?`<img src="${pub(p)}">`:'',r=(a,b)=>`<div class="r"><span>${a}</span><b>${esc(b||'-')}</b></div>`;
  const par=(l,p)=>`<div class="pp"><i>${l}</i><div class="pph">${im(p.photo)}</div><span>${esc(p.name)}</span></div>`;
  const meta=[c.breed,c.sex,age(c.birth_date)!=='-'?age(c.birth_date):'',c.weight_kg?c.weight_kg+' กก.':''].filter(Boolean).join(' · ');
@@ -155,8 +170,21 @@ function poster(c){const ps=pinfo(c,'sire'),pd=pinfo(c,'dam'),male=c.sex!=='เ�
  <div class="pz-plate"><div class="pn gold">${esc((c.code?c.code+' ':'')+c.name)}</div><div class="pm">${esc(meta)}</div></div>
  <div class="pz-cert"><div class="cph">${im(ph)}</div><div class="cin"><div class="cti">ใบรับรองสายเลือด<small>Blood Certificate</small></div>${r('เบอร์',c.code)}${r('ชื่อ',c.name)}${r('เพศ',c.sex)}${r('วันเกิด',fmt(c.birth_date))}${r('พ่อพันธุ์',ps.name)}${r('แม่พันธุ์',pd.name)}${r('ผู้รับรอง',c.accreditor)}</div><div class="seal">VIP</div></div>
  <div class="pz-c1">${im(ph2)}</div><div class="pz-c2">${par('พ่อพันธุ์',ps)}${par('แม่พันธุ์',pd)}</div></div></div>`}
-function preview(html){const o=document.createElement('div');o.className='pvwrap';o.innerHTML=`<div class="pvbar"><button class="s" id="pvc" type="button">ปิด</button><button id="pvp" type="button">พิมพ์ / บันทึกเป็น PDF</button></div><div class="pvbox"><div class="pvin">${html}</div></div>`;document.body.appendChild(o);
- const fit=()=>{const sc=Math.min(innerWidth-20,794)/794;o.querySelector('.pvin').style.transform=`scale(${sc})`;const b=o.querySelector('.pvbox');b.style.width=794*sc+'px';b.style.height=1122*sc+'px'};fit();addEventListener('resize',fit);
+function poster2(c){const ps=pinfo(c,'sire'),pd=pinfo(c,'dam'),ph=c.photos[0];
+ const im=p=>p?`<img src="${pub(p)}">`:'',r=(a,b)=>`<div class="r"><span>${a}</span><b>${esc(b||'-')}</b></div>`;
+ const par=(l,p)=>`<div class="pp"><i>${l}</i><div class="pph">${im(p.photo)}</div><span>${esc(p.name)}</span></div>`;
+ const meta=[c.breed,c.sex,age(c.birth_date)!=='-'?age(c.birth_date):'',c.weight_kg?c.weight_kg+' กก.':''].filter(Boolean).join(' · ');
+ return `<div class="certbox"><div class="poster p2"><div class="p2-top"><img src="poster-bg.jpg"></div><div class="p2-bolt"></div><div class="p2-ct"><img src="poster-bg.jpg"></div>
+ <div class="p2-frame">${ph?`<img class="bgb" src="${pub(ph)}"><img class="fg" src="${pub(ph)}">`:''}</div>
+ <div class="pz-plate p2-plate"><div class="pn gold">${esc((c.code?c.code+' ':'')+c.name)}</div><div class="pm">${esc(meta)}</div></div>
+ <div class="pz-cert p2-cert"><div class="cin"><div class="cti">ใบรับรองสายเลือด<small>Blood Certificate</small></div><div class="g2">${r('เบอร์',c.code)}${r('ชื่อ',c.name)}${r('เพศ',c.sex)}${r('วันเกิด',fmt(c.birth_date))}${r('พ่อพันธุ์',ps.name)}${r('แม่พันธุ์',pd.name)}</div>${r('ผู้รับรอง',c.accreditor)}</div><div class="seal">VIP</div></div>
+ <div class="p2-par">${par('พ่อพันธุ์',ps)}${par('แม่พันธุ์',pd)}</div></div></div>`}
+function preview(c){const o=document.createElement('div');o.className='pvwrap';
+ o.innerHTML=`<div class="pvbar"><button class="s" id="pvc" type="button">ปิด</button><button class="s" id="pv1" type="button">แบบที่ 1</button><button class="s" id="pv2" type="button">แบบที่ 2</button><button id="pvp" type="button">พิมพ์ / PDF</button></div><div class="pvbox"><div class="pvin"></div></div>`;document.body.appendChild(o);
+ const draw=()=>{const h=poster(c),ct=app.querySelector('.cert');o.querySelector('.pvin').innerHTML=h;if(ct)ct.innerHTML=h;[1,2].forEach(n=>o.querySelector('#pv'+n).classList.toggle('on',pstyle===n))};
+ const fit=()=>{const sc=Math.min(innerWidth-20,794)/794;o.querySelector('.pvin').style.transform=`scale(${sc})`;const b=o.querySelector('.pvbox');b.style.width=794*sc+'px';b.style.height=1122*sc+'px'};
+ [1,2].forEach(n=>o.querySelector('#pv'+n).onclick=()=>{pstyle=n;try{localStorage.setItem('pstyle',n)}catch(e){}draw()});
+ draw();fit();addEventListener('resize',fit);
  o.querySelector('#pvc').onclick=()=>{removeEventListener('resize',fit);o.remove()};o.querySelector('#pvp').onclick=()=>window.print()}
 async function api(method,path,body){const{data}=await sb.auth.getSession();const r=await fetch(path,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}
  if(!r.ok)throw new Error(j.error||'ฟังก์ชันนี้ใช้ได้เฉพาะบน Railway (เซิร์ฟเวอร์ Node) ไม่ใช่ XAMPP');return j}
@@ -191,7 +219,7 @@ function detail(id){const c=get(id);if(!c){location.hash='';return}
  ${session?`<br>${fld('ชื่อวัคซีน/ยา',ip('v_name','','list="vn" placeholder="เช่น วัคซีนนิวคาสเซิล"')+'<datalist id="vn"><option value="วัคซีนนิวคาสเซิล (ND)"><option value="วัคซีนฝีดาษไก่"><option value="วัคซีนหลอดลมอักเสบ (IB)"><option value="ถ่ายพยาธิ"><option value="วัคซีนพิษสุนัขบ้า"><option value="วัคซีนรวม"></datalist>','',1)}<div class="fgrid">${fld('วันที่ฉีด',ip('v_g',today(),'type="date"'))}${fld('ครบกำหนดครั้งถัดไป',ip('v_n','','type="date"'))}</div><div id="ve" class="err"></div><button id="v_add" type="button">+ เพิ่มวัคซีน</button>`:''}</div>
  <div class="acts"><button id="pvb" type="button">ดูตัวอย่าง / พิมพ์โปสเตอร์ PDF</button>${session?`<a href="#/edit/${id}"><button class="s" type="button">แก้ไข</button></a>`:''}${isAdm()?'<button id="del" class="s" type="button">ลบ</button>':''}</div>
  ${session?'':'<p class="mu">เข้าสู่ระบบเพื่อแก้ไขข้อมูล</p>'}</div><div class="cert">${poster(c)}</div>`;
- $('pvb').onclick=()=>preview(poster(c));
+ $('pvb').onclick=()=>preview(c);
  if(session)$('v_add').onclick=async()=>{const n=$('v_name').value.trim();if(!n)return $('ve').textContent='กรุณากรอกชื่อวัคซีน';
   const{error}=await sb.from('vaccines').insert({chicken_id:id,name:n,given_date:$('v_g').value||null,next_due_date:$('v_n').value||null});if(error)return $('ve').textContent=error.message;await load();detail(id)};
  app.querySelectorAll('[data-vd]').forEach(b=>b.onclick=async()=>{if(!confirm('ลบรายการนี้?'))return;const{error}=await sb.from('vaccines').delete().eq('id',b.dataset.vd);if(error)return alert(error.message);await load();detail(id)});
